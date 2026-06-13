@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>오늘 뭐 먹지? — 랜덤 식단 룰렛</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="header">
+      <h1>🍽️ 오늘 뭐 먹지?</h1>
+      <p class="subtitle">점심 메뉴 고민, 룰렛이 대신 골라드립니다.</p>
+    </header>
+
+    <!-- 컨트롤 바 -->
+    <section class="controls" aria-label="필터">
+      <div class="filter-group" id="categoryFilter" role="group" aria-label="카테고리 필터">
+        <button type="button" class="chip is-active" data-category="전체">전체</button>
+        <button type="button" class="chip" data-category="한식">한식</button>
+        <button type="button" class="chip" data-category="일식">일식</button>
+        <button type="button" class="chip" data-category="양식">양식</button>
+      </div>
+
+      <label class="exclude-toggle">
+        <input type="checkbox" id="excludeRecent" />
+        <span>최근 먹은 거 제외</span>
+        <input type="number" id="excludeRecentN" min="1" max="20" value="3" aria-label="제외할 최근 개수" />
+        <span class="muted">개</span>
+      </label>
+    </section>
+
+    <!-- 룰렛 -->
+    <section class="roulette" aria-label="룰렛">
+      <div class="wheel-wrap">
+        <div class="pointer" aria-hidden="true">▼</div>
+        <canvas id="wheel" width="320" height="320" role="img" aria-label="메뉴 룰렛"></canvas>
+      </div>
+      <button type="button" id="spinBtn" class="spin-btn">돌리기</button>
+      <p id="hint" class="hint" role="status" aria-live="polite"></p>
+    </section>
+
+    <!-- 결과 배너 -->
+    <div id="resultBanner" class="result-banner" role="status" aria-live="polite" hidden></div>
+
+    <!-- 메뉴 관리 -->
+    <section class="card" aria-label="메뉴 관리">
+      <h2>메뉴 관리 <span class="count" id="menuCount"></span></h2>
+      <form id="addForm" class="add-form">
+        <input type="text" id="menuName" placeholder="메뉴 이름" maxlength="20" autocomplete="off" required />
+        <select id="menuCategory" aria-label="카테고리">
+          <option value="한식">한식</option>
+          <option value="일식">일식</option>
+          <option value="양식">양식</option>
+        </select>
+        <button type="submit">추가</button>
+      </form>
+      <ul id="menuList" class="menu-list"></ul>
+    </section>
+
+    <!-- 히스토리 -->
+    <section class="card" aria-label="히스토리">
+      <h2>
+        최근 기록
+        <button type="button" id="clearHistory" class="text-btn">기록 비우기</button>
+      </h2>
+      <ul id="historyList" class="history-list"></ul>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

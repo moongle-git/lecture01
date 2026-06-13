@@ -1,0 +1,11 @@
+{
+  "name": "meal-roulette",
+  "version": "1.0.0",
+  "private": true,
+  "description": "랜덤 식단 룰렛 — 오늘 뭐 먹지?",
+  "scripts": {
+    "lint": "node scripts/lint.js",
+    "build": "node scripts/build-check.js",
+    "test": "node scripts/test.js"
+  }
+}

@@ -1,0 +1,9 @@
+# macOS
+.DS_Store
+
+# Node
+node_modules/
+npm-debug.log*
+
+# 로컬 전용 Claude 설정 (공유 안 함)
+.claude/settings.local.json
